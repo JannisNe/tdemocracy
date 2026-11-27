@@ -78,14 +78,16 @@ class MeanPosition(BaseModel):
     weighted sum of the diaSource positions contributing to the diaSource.
     """
 
-    mean_ra: float
+    ra: float
     """The mean RA (deg)"""
-    mean_dec: float
+    dec: float
     """The mean Dec (deg)"""
-    circularized_error: float
-    """Geometric mean of sqrt(raErr^2 + decErr^2) in arcsec"""
-    std: float
-    """Standard deviation of the datapoint distance to the mean position in arcsec"""
+    ra_err: float
+    """Uncertainty on ra (arcsec)"""
+    dec_err: float
+    """Uncertainty on dec (arcsec)"""
+    ra_dec_cov: float
+    """Covariance between ra and dec (arcsec)"""
     n_sources: int
     """Number of contributing diaSources"""
 
