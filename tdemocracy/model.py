@@ -115,12 +115,12 @@ class TemplateFlux(BaseModel):
 class TemplateFluxes(BaseModel):
     """Median of the templateFlux of all diaSources contributing to the diaObject per template instrument and version"""
 
-    u: list[TemplateFlux] | None
-    g: list[TemplateFlux] | None
-    r: list[TemplateFlux] | None
-    i: list[TemplateFlux] | None
-    z: list[TemplateFlux] | None
-    y: list[TemplateFlux] | None
+    u: list[TemplateFlux] | None = None
+    g: list[TemplateFlux] | None = None
+    r: list[TemplateFlux] | None = None
+    i: list[TemplateFlux] | None = None
+    z: list[TemplateFlux] | None = None
+    y: list[TemplateFlux] | None = None
 
 
 class NuclearTransientReport(BaseModel):
