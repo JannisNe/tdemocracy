@@ -26,6 +26,10 @@ class PhotometricPoint(BaseModel):
     """Photometric zero point"""
     zpsys: str
     """Zero point system"""
+    template_instrument: str | None
+    """Instrument used to create the template (None if not available)"""
+    template_version: int | None
+    """Version of the template (None if not available)"""
 
 
 class Object(BaseModel):
@@ -102,17 +106,21 @@ class TemplateFlux(BaseModel):
     """5th percentile template flux"""
     perc95: float
     """95th percentile template flux"""
+    template_intrument: str
+    """Instrument used to create the template"""
+    template_version: int
+    """Version of the template"""
 
 
 class TemplateFluxes(BaseModel):
     """Median of the templateFlux of all diaSources contributing to the diaObject."""
 
-    u: TemplateFlux | None
-    g: TemplateFlux | None
-    r: TemplateFlux | None
-    i: TemplateFlux | None
-    z: TemplateFlux | None
-    y: TemplateFlux | None
+    u: list[TemplateFlux] | None
+    g: list[TemplateFlux] | None
+    r: list[TemplateFlux] | None
+    i: list[TemplateFlux] | None
+    z: list[TemplateFlux] | None
+    y: list[TemplateFlux] | None
 
 
 class NuclearTransientReport(BaseModel):
