@@ -113,7 +113,7 @@ class TemplateFlux(BaseModel):
 
 
 class TemplateFluxes(BaseModel):
-    """Median of the templateFlux of all diaSources contributing to the diaObject."""
+    """Median of the templateFlux of all diaSources contributing to the diaObject per template instrument and version"""
 
     u: list[TemplateFlux] | None
     g: list[TemplateFlux] | None
