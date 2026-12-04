@@ -106,9 +106,9 @@ class TemplateFlux(BaseModel):
     """5th percentile template flux"""
     perc95: float
     """95th percentile template flux"""
-    template_intrument: str
+    template_instrument: str | None
     """Instrument used to create the template"""
-    template_version: int
+    template_version: int | None
     """Version of the template"""
 
 
