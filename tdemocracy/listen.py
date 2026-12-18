@@ -41,7 +41,7 @@ def listen_to_nuclear_stream(
             content = message.content
             mv_str = content["model_version"]
 
-            if mv_str in {"0.0.8"}:
+            if mv_str in {"0.0.10", "0.0.9", "0.0.8"}:
                 yield NuclearTransientReport.model_validate(content)
 
             elif mv_str in {"0.0.7", "0.0.6", "0.0.5"}:

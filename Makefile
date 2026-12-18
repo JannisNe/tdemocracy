@@ -32,6 +32,10 @@ version: ## Bump version (or set VERSION=x.y.z)
 		poetry version "$(BUMP)"; \
 	fi
 	@VERSION=$$(poetry version -s); \
+	if ! grep -Fq "$$VERSION" tdemocracy/listen.py; then \
+		echo "Version $$VERSION not found in tdemocracy/listen.py"; \
+		exit 1; \
+	fi; \
 	echo "__version__ = \"$$VERSION\"" > tdemocracy/__init__.py; \
 	poetry run python scripts/update_docs_versions.py docs/conf.py "$$VERSION"; \
 	git add tdemocracy/__init__.py pyproject.toml docs/conf.py scripts/update_docs_versions.py; \
