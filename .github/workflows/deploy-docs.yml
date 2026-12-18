@@ -22,7 +22,7 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
 
       - name: Set up the environment
         uses: ./.github/actions/setup-poetry-env
@@ -88,13 +88,10 @@ jobs:
             docs_path="latest"
           fi
 
-          case "$docs_path" in
-            latest|v[0-9A-Za-z._-]*) ;;
-            *)
-              echo "Unsupported documentation path: $docs_path" >&2
-              exit 1
-              ;;
-          esac
+          if [[ "$docs_path" != "latest" && ! "$docs_path" =~ ^v[0-9A-Za-z._-]+$ ]]; then
+            echo "Unsupported documentation path: $docs_path" >&2
+            exit 1
+          fi
 
           gh_pages_ref="$(git ls-remote origin refs/heads/gh-pages)"
           if [[ -n "$gh_pages_ref" ]]; then
@@ -110,6 +107,11 @@ jobs:
           mkdir -p -- "$docs_path"
           cp -R docs-html/. "$docs_path/"
           rm -rf docs-html
+          cat > index.html <<'EOF'
+          <!doctype html>
+          <meta http-equiv="refresh" content="0; url=latest/">
+          <a href="latest/">Open the latest documentation</a>
+          EOF
           touch .nojekyll
 
           git config user.name "github-actions[bot]"
