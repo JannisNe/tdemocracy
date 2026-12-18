@@ -36,6 +36,9 @@ jobs:
         run: poetry install -E docs
 
       - name: Build documentation
+        env:
+          TDEMOCRACY_DOCS_VERSION: ${{ github.event_name == 'release' && github.event.release.tag_name || 'latest' }}
+          TDEMOCRACY_DOCS_BASE_URL: /tdemocracy
         run: make docs
 
       - name: Upload documentation
