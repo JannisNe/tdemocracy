@@ -1,0 +1,33 @@
+<map id="Entity Relationship Diagram created by erdantic" name="Entity Relationship Diagram created by erdantic">
+<area shape="rect" id="node1" title="tdemocracy.model.Host
+
+Host identified through catalog matching
+" alt="" coords="489,642,887,942"/>
+<area shape="rect" id="node2" title="tdemocracy.model.MeanPosition
+
+Mean position of the transient calculated as the
+weighted sum of the diaSource positions contributing to the diaSource.
+" alt="" coords="599,990,777,1170"/>
+<area shape="rect" id="node3" title="tdemocracy.model.NuclearTransientReport
+
+Data model for LSST alert reports from Ampel.
+" alt="" coords="5,463,345,733"/>
+<area shape="rect" id="node4" title="tdemocracy.model.Object
+
+Object associated with an LSST alert report (diaObject)
+" alt="" coords="596,5,781,275"/>
+<area shape="rect" id="node5" title="tdemocracy.model.PhotometricPoint
+
+Observed photometric point in an LSST alert report.
+Forced photometry (diaForcedSource) takes preference over alert photometry (diaSource).
+" alt="" coords="542,324,834,594"/>
+<area shape="rect" id="node6" title="tdemocracy.model.TemplateFluxes
+
+Median of the templateFlux of all diaSources contributing to the diaObject.
+" alt="" coords="598,1218,778,1428"/>
+<area shape="rect" id="node7" title="tdemocracy.model.TemplateFlux
+
+Median and 90th percentile of the templateFlux of all diaSources
+contributing to the diaObject in a single band.
+" alt="" coords="1031,1323,1147,1473"/>
+</map>

@@ -1,0 +1,258 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tdemocracy.model &mdash; tdemocracy</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/autodoc_pydantic.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            tdemocracy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../listen.html">Listening to the Kafka stream</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../selection.html">Candidate selection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../model.html">Data Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../settings.html">Settings</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">tdemocracy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">tdemocracy.model</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for tdemocracy.model</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ConfigDict</span>
+
+
+<div class="viewcode-block" id="PhotometricPoint">
+<a class="viewcode-back" href="../../model.html#tdemocracy.model.PhotometricPoint">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PhotometricPoint</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Observed photometric point in an LSST alert report.</span>
+<span class="sd">    Forced photometry (diaForcedSource) takes preference over alert photometry (diaSource).</span>
+<span class="sd">    """</span>
+
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span>
+<span class="w">    </span><span class="sd">"""diaSourceId or diaForcedSourceId"""</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"LSST_DP"</span><span class="p">,</span> <span class="s2">"LSST_FP"</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""id source"""</span>
+    <span class="n">time</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""midpointMjdTai"""</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""psfFlux"""</span>
+    <span class="n">fluxerr</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""psfFluxErr"""</span>
+    <span class="n">band</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""band"""</span>
+    <span class="n">zp</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Photometric zero point"""</span>
+    <span class="n">zpsys</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Zero point system"""</span></div>
+
+
+
+<div class="viewcode-block" id="Object">
+<a class="viewcode-back" href="../../model.html#tdemocracy.model.Object">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Object</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Object associated with an LSST alert report (diaObject)"""</span>
+
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">int</span>
+<span class="w">    </span><span class="sd">"""diaObjectId"""</span>
+    <span class="n">external_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""External Object ID"""</span>
+    <span class="n">ra</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Right ascension (ra; deg)"""</span>
+    <span class="n">ra_err</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Right ascension uncertainty (raErr; deg)"""</span>
+    <span class="n">dec</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Declination (dec; deg)"""</span>
+    <span class="n">dec_err</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Declination uncertainty (decErr; deg)"""</span>
+    <span class="n">ra_dec_cov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Right ascension/declination covariance (ra_dec_Doc; deg2)"""</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Data source"""</span></div>
+
+
+
+<div class="viewcode-block" id="Host">
+<a class="viewcode-back" href="../../model.html#tdemocracy.model.Host">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Host</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Host identified through catalog matching"""</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Name of the identifying ampel unit"""</span>
+    <span class="n">primary_source</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Name of the catalog with the closest entry"""</span>
+    <span class="n">ra</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Right ascension (deg)"""</span>
+    <span class="n">dec</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Declination (deg)"""</span>
+    <span class="n">sources</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""Names of catalogs with entries close to the one in primary_source"""</span>
+    <span class="n">redshift</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Mean of the best redshift category for all catalog sources containing redshifts (see https://github.com/AmpelAstro/Ampel-HU-astro/blob/main/ampel/contrib/hu/t2/T2DigestRedshifts.py)"""</span>
+    <span class="n">redshift_error</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Precision of the redshift category"""</span>
+    <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Distance in arcsec"""</span>
+    <span class="n">info</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Type info if included in the matching catalogs, catalog name -&gt; type key -&gt; type value"""</span></div>
+
+
+
+<div class="viewcode-block" id="MeanPosition">
+<a class="viewcode-back" href="../../model.html#tdemocracy.model.MeanPosition">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MeanPosition</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mean position of the transient calculated as the</span>
+<span class="sd">    weighted sum of the diaSource positions contributing to the diaSource.</span>
+<span class="sd">    """</span>
+
+    <span class="n">mean_ra</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""The mean RA (deg)"""</span>
+    <span class="n">mean_dec</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""The mean Dec (deg)"""</span>
+    <span class="n">circularized_error</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Geometric mean of sqrt(raErr^2 + decErr^2) in arcsec"""</span>
+    <span class="n">std</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Standard deviation of the datapoint distance to the mean position in arcsec"""</span>
+    <span class="n">n_sources</span><span class="p">:</span> <span class="nb">int</span>
+<span class="w">    </span><span class="sd">"""Number of contributing diaSources"""</span></div>
+
+
+
+<div class="viewcode-block" id="TemplateFlux">
+<a class="viewcode-back" href="../../model.html#tdemocracy.model.TemplateFlux">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TemplateFlux</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Median and 90th percentile of the templateFlux of all diaSources</span>
+<span class="sd">    contributing to the diaObject in a single band."""</span>
+
+    <span class="n">band</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Band name"""</span>
+    <span class="n">median</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""Median template flux"""</span>
+    <span class="n">perc5</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""5th percentile template flux"""</span>
+    <span class="n">perc95</span><span class="p">:</span> <span class="nb">float</span>
+<span class="w">    </span><span class="sd">"""95th percentile template flux"""</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">TemplateFluxes</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Median of the templateFlux of all diaSources contributing to the diaObject."""</span>
+
+    <span class="n">u</span><span class="p">:</span> <span class="n">TemplateFlux</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">g</span><span class="p">:</span> <span class="n">TemplateFlux</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">r</span><span class="p">:</span> <span class="n">TemplateFlux</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">i</span><span class="p">:</span> <span class="n">TemplateFlux</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">z</span><span class="p">:</span> <span class="n">TemplateFlux</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">y</span><span class="p">:</span> <span class="n">TemplateFlux</span> <span class="o">|</span> <span class="kc">None</span>
+
+
+<div class="viewcode-block" id="NuclearTransientReport">
+<a class="viewcode-back" href="../../model.html#tdemocracy.model.NuclearTransientReport">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NuclearTransientReport</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Data model for LSST alert reports from Ampel.</span>
+<span class="sd">    """</span>
+
+    <span class="n">version</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Version of the TDEmocracy nuclear filter"""</span>
+    <span class="n">model_version</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Version of the TDEmocracy nuclear filter data model"""</span>
+    <span class="nb">object</span><span class="p">:</span> <span class="n">Object</span>
+    <span class="n">state</span><span class="p">:</span> <span class="nb">int</span>
+<span class="w">    </span><span class="sd">"""unique identifier for underlying collection of data points in AMPEL"""</span>
+    <span class="n">photometry</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">PhotometricPoint</span><span class="p">]</span>
+    <span class="n">host</span><span class="p">:</span> <span class="n">Host</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">mean_position</span><span class="p">:</span> <span class="n">MeanPosition</span>
+    <span class="n">template_fluxes</span><span class="p">:</span> <span class="n">TemplateFluxes</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
