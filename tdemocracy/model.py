@@ -26,9 +26,9 @@ class PhotometricPoint(BaseModel):
     """Photometric zero point"""
     zpsys: str
     """Zero point system"""
-    template_instrument: str | None
+    template_instrument: str | None = None
     """Instrument used to create the template (None if not available)"""
-    template_version: int | None
+    template_version: int | None = None
     """Version of the template (None if not available)"""
 
 
