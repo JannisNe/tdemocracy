@@ -6,15 +6,23 @@ on:
       - main
   pull_request:
     types: [opened, synchronize, reopened]
+  release:
+    types: [published]
+
+concurrency:
+  group: docs-deployment
+  cancel-in-progress: false
 
 jobs:
   build:
     permissions:
-      contents: write
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
 
       - name: Set up the environment
         uses: ./.github/actions/setup-poetry-env
@@ -30,20 +38,22 @@ jobs:
       - name: Build documentation
         run: make docs
 
-      - name: Upload static files as artifact
-        id: deployment
-        uses: actions/upload-pages-artifact@v5
+      - name: Upload documentation
+        uses: actions/upload-artifact@v5
         with:
+          name: docs-html
           path: docs/_build/html
+          if-no-files-found: error
 
   # Deploy job
   deploy:
     # Add a dependency to the build job
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' || github.event_name == 'release'
 
     # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
     permissions:
+      contents: write # to update the versioned site on gh-pages
       pages: write # to deploy to Pages
       id-token: write # to verify the deployment originates from an appropriate source
 
@@ -55,6 +65,71 @@ jobs:
     # Specify runner + deployment step
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Download documentation
+        uses: actions/download-artifact@v6
+        with:
+          name: docs-html
+          path: docs-html
+
+      - name: Merge documentation into gh-pages
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$GITHUB_EVENT_NAME" == "release" ]]; then
+            docs_path="$RELEASE_TAG"
+          else
+            docs_path="latest"
+          fi
+
+          case "$docs_path" in
+            latest|v[0-9A-Za-z._-]*) ;;
+            *)
+              echo "Unsupported documentation path: $docs_path" >&2
+              exit 1
+              ;;
+          esac
+
+          gh_pages_ref="$(git ls-remote origin refs/heads/gh-pages)"
+          if [[ -n "$gh_pages_ref" ]]; then
+            git fetch origin gh-pages
+            git switch --create gh-pages --track origin/gh-pages
+          else
+            git switch --orphan gh-pages
+            git rm -rf . 2>/dev/null || true
+          fi
+
+          git clean -fdx -e docs-html
+          rm -rf -- "$docs_path"
+          mkdir -p -- "$docs_path"
+          cp -R docs-html/. "$docs_path/"
+          rm -rf docs-html
+          touch .nojekyll
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy documentation for $docs_path"
+          fi
+          git push origin HEAD:gh-pages
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir pages-site
+          git archive HEAD | tar -x -C pages-site
+
+      - name: Upload static files as artifact
         id: deployment
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: pages-site
+
+      - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4 # or specific "vX.X.X" version tag for this action
