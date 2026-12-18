@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -7,6 +8,15 @@ project = "tdemocracy"
 author = "Jannis Necker"
 html_theme = "sphinx_rtd_theme"
 html_title = "tdemocracy"
+templates_path = ["_templates"]
+docs_base_url = os.getenv("TDEMOCRACY_DOCS_BASE_URL", "").rstrip("/")
+html_context = {
+    "docs_version": os.getenv("TDEMOCRACY_DOCS_VERSION", "latest"),
+    "docs_versions": [
+        ("latest", f"{docs_base_url}/latest/"),
+        ("v0.0.8", f"{docs_base_url}/v0.0.8/"),
+    ],
+}
 
 extensions = [
     "sphinx.ext.autodoc",
