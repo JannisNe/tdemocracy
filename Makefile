@@ -33,7 +33,8 @@ version: ## Bump version (or set VERSION=x.y.z)
 	fi
 	@VERSION=$$(poetry version -s); \
 	echo "__version__ = \"$$VERSION\"" > tdemocracy/__init__.py; \
-	git add tdemocracy/__init__.py pyproject.toml; \
+	poetry run python scripts/update_docs_versions.py docs/conf.py "$$VERSION"; \
+	git add tdemocracy/__init__.py pyproject.toml docs/conf.py scripts/update_docs_versions.py; \
 	git commit -m "Bump version to $$VERSION"; \
 	git tag -a "v$$VERSION" -m "Bump version to $$VERSION"
 
