@@ -15,6 +15,7 @@ html_context = {
     "docs_versions": [
         ("latest", f"{docs_base_url}/latest/"),
         ("v0.0.8", f"{docs_base_url}/v0.0.8/"),
+        ("v0.0.9", f"{docs_base_url}/v0.0.9/"),
     ],
 }
 
